@@ -394,7 +394,7 @@ function runsDone(){return Object.keys(days).filter(k=>days[k].run&&days[k].run.
 function didTrain(k){const d=days[k];return !!(d&&((d.gym&&d.gym.done)||(d.run&&d.run.min)||d.sport))}
 function setsLogged(d){let n=0;if(d.gym&&d.gym.ex)for(const id in d.gym.ex)for(const s of d.gym.ex[id])if(s&&num(s.r))n++;return n}
 function xpDay(d){let x=0;if(d.gym&&d.gym.done)x+=100;x+=setsLogged(d)*5;if(d.run&&d.run.min)x+=80;if(d.sport)x+=60;
-  if(d.foods&&d.foods.length)x+=10;if(totals(d.date).k>=TARGET.kcal*.9)x+=40;if(num(d.weight))x+=10;x+=habDone(d)*5;if(d.mob)x+=20;if(d.meas&&Object.values(d.meas).some(v=>num(v)))x+=15;const sh=sleepH(d.sleep);if(sh!=null){x+=10;if(sh>=7.5)x+=15}return x}
+  if(d.foods&&d.foods.length)x+=10;if(totals(d.date).k>=TARGET.kcal*.9)x+=40;if(num(d.weight))x+=10;x+=habDone(d)*5;if(d.mob)x+=20;if(d.meas&&Object.values(d.meas).some(v=>num(v)))x+=15;return x}
 function xpTotal(){let x=0;for(const k in days)x+=xpDay(days[k]);return x}
 const need=n=>75*n*(n-1);
 function levelOf(xp){let n=1;while(xp>=need(n+1))n++;return n}
@@ -463,7 +463,7 @@ function badges(){const g=gymKeys().length,r=runsDone().length,sp=Object.keys(da
   ['pr','star','Récord personal','Mueve más peso que nunca en un ejercicio',hadPR()],['bw','bolt','Sin excusas','Entrena sin material fuera de casa',bw],['split','trophy','Semana completa','Haz pecho, espalda y pierna en la misma semana',splitWeek()],
   ['run1','shoe','Primera carrera','Sal a correr una vez',r>=1],['run10','shoe','10 carreras','Completa 10 carreras',r>=10],['5k','bolt','5 km','Corre 5 km de una vez',fiveK],
   ['sport5','racket','5 partidos','Marca 5 días de pádel o tenis',sp>=5],['fuel','plate','Depósito lleno','Llega a tus calorías un día',fullDay],
-  ['food7','flame','7 días apuntando','Apunta comida 7 días seguidos',foodStreak()>=7],['wk3','flame','3 semanas on fire','3 semanas seguidas con 3+ entrenos',weekStreak()>=3],['lvl5','trophy','Nivel 5','Llega a Atleta',levelOf(xpTotal())>=5],['perf','star','Día perfecto','Cumple todos los hábitos en un día',Object.values(days).some(x=>habDone(x)===HABITS.length)],['sleep','flame','Sueño de campeón','Duerme 7 h 30 o más 5 noches en una semana',Object.keys(days).some(k=>sleepWeek(k).v.filter(x=>x.h>=7.5).length>=5)]]}
+  ['food7','flame','7 días apuntando','Apunta comida 7 días seguidos',foodStreak()>=7],['wk3','flame','3 semanas on fire','3 semanas seguidas con 3+ entrenos',weekStreak()>=3],['lvl5','trophy','Nivel 5','Llega a Atleta',levelOf(xpTotal())>=5],['perf','star','Día perfecto','Cumple todos los hábitos en un día',Object.values(days).some(x=>habDone(x)===HABITS.length)]]}
 function splitWeek(){const ws=new Set();for(const k of gymKeys())ws.add(weekStart(k)+BASE[days[k].gym.s]);return [...new Set([...ws].map(x=>x.slice(0,10)))].some(w=>ORDER.every(o=>ws.has(w+o)))}
 function checkBadges(){const on=badges().filter(b=>b[4]).map(b=>b[0]);
   if(!seen){seen=on;try{localStorage.setItem(LSB,JSON.stringify(seen))}catch(e){}return}
@@ -505,12 +505,12 @@ function vHoy(){const p=plan(sel),t=totals(sel),d=day(sel);
   <div class="card"><div class="rings">${ring(t.k,TARGET.kcal,'var(--blue)','kcal')}<div><h3>Gasolina de hoy</h3>${mbar('Proteína',t.p,TARGET.prot,'p','g')}<button class="ghost sm" data-tab="comida">Apuntar comida</button></div></div></div>
   <div class="card"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><div><h3>Hombro a punto · 5 min</h3><p class="mute" style="margin:4px 0 0">${p.k==='sport'||parseKey(sel).getDay()===5||parseKey(sel).getDay()===6?'Hoy hay raqueta: hazla justo antes de jugar.':'Antes del pádel, del tenis o de un día de empuje.'}</p></div><button class="${d.mob?'ghost':'hot'} sm" data-act="mob">${d.mob?'✓ Hecha':'Empezar'}</button></div></div>
   ${parseKey(sel).getDay()===0||parseKey(sel).getDay()===1?sumCard(parseKey(sel).getDay()===1?addDays(sel,-1):sel,true):''}
-  <div class="card"><div class="row" style="justify-content:space-between"><h3>Hábitos de hoy</h3><b>${habDone(d)}/${HABITS.length}</b></div><div class="bar"><i style="width:${habDone(d)/HABITS.length*100}%"></i></div><p class="mute" style="margin:0 0 10px">Sueño de anoche: ${d.sleep&&sleepH(d.sleep)!=null?hfmt(sleepH(d.sleep))+(d.sleep.q?' '+QUAL[d.sleep.q-1]:''):'sin apuntar'}</p><button class="ghost sm" data-tab="vida">Abrir hábitos y sueño</button></div>
+  <div class="card"><div class="row" style="justify-content:space-between"><h3>Hábitos de hoy</h3><b>${habDone(d)}/${HABITS.length}</b></div><div class="bar"><i style="width:${habDone(d)/HABITS.length*100}%"></i></div><button class="ghost sm" data-tab="vida">Abrir hábitos</button></div>
   <div class="card"><h3>Peso corporal</h3><p class="mute">1–2 veces por semana, en ayunas. Meta: subir 0,5–1 kg al mes.</p><div class="row"><input id="wIn" inputmode="decimal" placeholder="kg" value="${esc(d.weight??'')}" style="max-width:140px"><button data-act="saveW">Guardar</button></div>${Object.keys(days).filter(k=>num(days[k].weight)).length>1?'<svg class="chart" id="wChart"></svg>':''}</div>
   <div class="card"><details><summary>Cómo funciona</summary><ul>
   <li><b>Entreno guiado:</b> pulsa Empezar y la app te dice en cada momento qué toca: calentamiento, ejercicio con el muñeco, peso, repeticiones y descanso con cuenta atrás.</li>
   <li><b>Rutina dividida:</b> día 1 pecho, tríceps y hombro; día 2 espalda y bíceps; día 3 pierna y core. Si un día no entrenas, la siguiente sesión pasa al próximo día de fuerza.</li>
-  <li><b>XP:</b> fuerza +100, cada serie +5, carrera +80, pádel/tenis +60, llegar a tus calorías +40, cada hábito +5, apuntar el sueño +10 (+15 más si duermes 7 h 30 o más).</li>
+  <li><b>XP:</b> fuerza +100, cada serie +5, carrera +80, pádel/tenis +60, llegar a tus calorías +40, cada hábito +5, movilidad +20, medidas +15.</li>
   <li><b>Hombro:</b> si un ejercicio te duele (dolor, no esfuerzo), sáltalo ese día y me lo cuentas.</li></ul></details></div>`}
 
 function vFuerza(){const d=day(sel),s=curSess(),G=GYM[s],g=d.gym&&d.gym.s===s?d.gym:null;
@@ -533,26 +533,13 @@ function paceCard(){const P=paces(),r=P&&P.ref,man=ref5kManual();
   ${P?row('Suave / rodaje',P.Z2,'Puedes hablar en frases. Casi todo el volumen va aquí.')+row('Tempo (cómodo-duro)',P.TEMPO,'Frases cortas. Bloques de 8–20 min.')+row('Ritmo 10 km',mmss(P.P+6)+'–'+mmss(P.P+12)+' /km','Series de 1 km.')+row('Ritmo 5 km',mmss(P.P-8)+'–'+mmss(P.P-2)+' /km','Series de 800 m.')+row('Fuerte / 400 m',mmss(P.P-18)+'–'+mmss(P.P-10)+' /km','Series cortas y cambios de fartlek.')+row('Trote entre series',mmss(P.P+120)+' /km o más lento','Recuperar de verdad.'):''}
   <div class="row" style="margin-top:12px"><input id="r5k" inputmode="numeric" placeholder="Tu 5 km (mm:ss)" value="${man?mmss(man):''}" style="max-width:170px"><button class="sm" data-act="save5k">Guardar</button></div>
   <p class="mute" style="margin:8px 0 0">Mira el ritmo en el reloj o en Strava mientras corres. Los cambios de fartlek y las series empiezan en la parte lenta del rango y acaban en la rápida. En la semana 8 haces el test y los ritmos se recalculan.</p></div>`}
-function vVida(){const d=day(sel),sl=d.sleep||{},W=sleepWeek(sel),ws=weekStart(sel),an=(days[ws]&&days[ws].sl)||null,h=sleepH(sl);
-  const mx=11,bars=W.n.map(x=>`<div>${x.h!=null?`<span>${x.h.toFixed(1)}</span><i class="${x.h<7?'lo':''}" style="height:${Math.min(1,x.h/mx)*100}px"></i>`:'<i class="no"></i>'}${DOW[parseKey(x.k).getDay()]}</div>`).join('');
-  const st=e=>e==='bien'?'okk':'low';
+function vVida(){const d=day(sel);
   return `${dayPicker()}
-  ${window.VAD_WEB?VAD_WEB.remindCard():`<div class="card"><div class="row" style="justify-content:space-between"><h3>Sueño automático</h3><button class="sm" data-act="sleepSync" ${mcp?'':'disabled'}>Sincronizar sueño</button></div><p class="mute" id="slSync" style="margin:6px 0 0">${esc(sleepMsg())}</p></div>`}
-  <div class="card"><div class="row" style="justify-content:space-between"><h3>Sueño de anoche</h3>${sl.src==='health'?'<span class="tag">Desde Salud</span>':''}</div><p class="mute" style="margin:4px 0 10px">${sl.src==='health'?'Importado solo. Si quieres, marca qué tal has descansado.':'Se rellena solo desde Sleep Cycle. Si un día no lo llevas, apúntalo a mano.'} Para tu edad y lo que entrenas, lo ideal son 8–9 h.</p>
-  <div class="grid2"><label>Me acosté<input type="time" id="slBed" value="${esc(sl.bed||'')}"></label><label>Me levanté<input type="time" id="slUp" value="${esc(sl.up||'')}"></label></div>
-  <p class="mute" style="margin:12px 0 6px">¿Qué tal has descansado?</p><div class="qual" role="group" aria-label="Calidad del sueño">${QUAL.map((e,i)=>`<button data-q="${i+1}" aria-pressed="${sl.q===i+1}" aria-label="${['Fatal','Mal','Normal','Bien','Genial'][i]}">${e}</button>`).join('')}</div>
-  <div class="row" style="margin-top:12px;justify-content:space-between"><button data-act="saveSleep">Guardar sueño</button><b style="font-size:20px">${h!=null?hfmt(h):''}</b></div></div>
+  ${window.VAD_WEB?VAD_WEB.remindCard():''}
   <div class="card"><div class="row" style="justify-content:space-between"><h3>Hábitos de hoy</h3><b>${habDone(d)}/${HABITS.length}</b></div><p class="mute" style="margin:4px 0 4px">+5 XP cada uno. Tócalo cuando lo hayas hecho.</p>
+  <div class="bar"><i style="width:${habDone(d)/HABITS.length*100}%"></i></div>
   <div class="habs">${HABITS.map(([id,e,t])=>`<button data-hab="${id}" aria-pressed="${!!(d.hab&&d.hab[id])}"><span>${e} ${esc(t)}</span><span>${d.hab&&d.hab[id]?'✓':''}</span></button>`).join('')}</div></div>
-  <section class="card"><h3>Tu semana de sueño</h3>
-  <div class="sbars"><div class="tg" style="bottom:${SLEEP_GOAL/mx*100+19}px"></div>${bars}</div><p class="mute" style="margin:0 0 10px">La línea verde son las 8 h. En coral, las noches de menos de 7 h.</p>
-  <div class="grid2"><div class="card" style="margin:0"><div class="num">${hfmt(W.avg)}</div><span class="mute">media por noche</span></div><div class="card" style="margin:0"><div class="num">${clock(W.avgBed)}</div><span class="mute">hora media de acostarte</span></div>
-  <div class="card" style="margin:0"><div class="num">${W.sd==null?'—':'±'+Math.round(W.sd)+' min'}</div><span class="mute">variación de horario</span></div><div class="card" style="margin:0"><div class="num">${W.q?QUAL[Math.round(W.q)-1]:'—'}</div><span class="mute">calidad media</span></div></div>
-  ${sample&&W.v.length>=2?`<div class="row" style="margin-top:14px"><button class="hot" data-act="sleepAI">${an?'Volver a analizar':'Analizar mi sueño'}</button><span id="slSt" class="mute" aria-live="polite"></span></div>`:`<p class="mute" style="margin-top:12px">Apunta al menos 2 noches y Claude te analiza la semana.</p>`}
-  ${an&&an.r?`<div style="margin-top:12px">${an.r.nota!=null?`<div class="row" style="justify-content:space-between"><b>${esc(an.r.resumen||'')}</b><span class="num" style="font-size:28px">${esc(an.r.nota)}<small style="font-size:14px">/100</small></span></div>`:''}
-  ${(an.r.puntos||[]).map(x=>`<div class="mrow"><span>${esc(x.n)}</span><span class="st ${st(x.estado)}">${esc(x.estado)}</span></div><p class="mute" style="margin:2px 0 8px">${esc(x.nota)}</p>`).join('')}
-  ${(an.r.consejos||[]).length?`<h3 style="margin-top:10px">Para esta semana</h3><ul>${an.r.consejos.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`:''}<p class="mute">Analizado el ${esc(new Date(an.at).toLocaleDateString('es-ES'))}.</p></div>`:''}</section>
-  <div class="card"><details><summary>Cómo dejarlo en automático (una sola vez)</summary><ol><li>Instala <b>Sleep Cycle</b> y en sus ajustes activa <b>Apple Salud</b> (escribir análisis del sueño).</li><li>Conecta <b>athletedata</b> en claude.ai (Ajustes > Conectores) y dale acceso a Salud.</li><li>Abre esta app y pulsa <b>Sincronizar sueño</b> para dar permiso. A partir de ahí, cada vez que la abras se apunta sola la noche.</li></ol><p class="mute">Por la noche solo tienes que dejar el móvil en la mesilla con Sleep Cycle en marcha.</p></details></div>`}
+  <div class="card"><h3>Tu semana</h3><div class="week" style="margin-top:8px">${weekKeys(sel).map(k=>`<div class="day ${k===sel?'today':''} ${habDone(days[k])===HABITS.length?'done':''}"><b>${DOW[parseKey(k).getDay()]}</b>${habDone(days[k])}/${HABITS.length}</div>`).join('')}</div></div>`}
 function vCorrer(){const w=runWeekAt(sel),R0=RUN[w-1],wk=weekKeys(sel),tue=wk[1],sun=wk[6],d=day(sel),run=d.run||{};
   const hist=runsDone().slice(-10).reverse(),tot=runsDone().reduce((a,k)=>a+(num(days[k].run.km)||0),0),wkm=wk.reduce((a,k)=>a+(days[k]&&days[k].run&&num(days[k].run.km)||0),0);
   const last4=runsDone().slice(-4).map(k=>days[k].run).filter(r=>r.km&&r.min),avgP=last4.length?mmss(last4.reduce((a,r)=>a+r.min*60,0)/last4.reduce((a,r)=>a+r.km,0)):'—';
@@ -606,16 +593,14 @@ function weekSum(k){const ks=weekKeys(k),D=ks.map(x=>days[x]||{}),gym=D.filter(d
   if(F.n&&F.k<TARGET.kcal*.9)tips.push(`Comes unas ${Math.round(F.k)} kcal de media y tu objetivo son ${TARGET.kcal}. Añade el batido del desayuno y la merienda fija.`);
   if(F.n&&F.p<TARGET.prot*.85)tips.push(`Proteína en ${Math.round(F.p)} g de media: mete huevos, atún o yogur griego para llegar a ${TARGET.prot} g.`);
   if(!F.n)tips.push('No has apuntado comida esta semana. Aunque sea solo la cena, apúntala para ver si comes lo suficiente.');
-  if(SW.avg!=null&&SW.avg<7.5)tips.push(`Duermes ${hfmt(SW.avg)} de media. Adelanta la hora de acostarte 30 min: el músculo se construye durmiendo.`);
-  if(SW.sd!=null&&SW.sd>60)tips.push('Tu hora de acostarte cambia más de 1 hora entre días. Intenta fijarla.');
   if(dw!=null&&dw<=0&&F.n)tips.push('El peso no sube: si sigue así una semana más, suma 200 kcal al día.');
   if(dw!=null&&dw>0)tips.push(`Has subido ${dw.toFixed(1)} kg. Vas en buena dirección.`);
   if(runs.length<2)tips.push('Solo '+runs.length+' carrera'+(runs.length===1?'':'s')+'. Las dos semanales (martes y domingo) son las que te dan fondo para la pista.');
-  return{ks,gym:gym.length,runs:runs.length,km,sport,F,SW,hab,habMax:HABITS.length*7,sets,dw,xp,tips:tips.slice(0,4)}}
-function sumCard(k,hero){const S=weekSum(k),score=Math.round(Math.min(1,S.gym/3)*30+Math.min(1,S.runs/2)*20+(S.F.n?Math.min(1,S.F.k/TARGET.kcal)*20:0)+(S.SW.avg!=null?Math.min(1,S.SW.avg/8)*15:0)+S.hab/S.habMax*15);
+  return{ks,mob:D.filter(d=>d.mob).length,gym:gym.length,runs:runs.length,km,sport,F,SW,hab,habMax:HABITS.length*7,sets,dw,xp,tips:tips.slice(0,4)}}
+function sumCard(k,hero){const S=weekSum(k),score=Math.round(Math.min(1,S.gym/3)*30+Math.min(1,S.runs/2)*20+(S.F.n?Math.min(1,S.F.k/TARGET.kcal)*20:0)+S.hab/S.habMax*30);
   const tile=(v,l)=>`<div class="card" style="margin:0"><div class="num">${v}</div><span class="mute">${l}</span></div>`;
   return `<section class="card" ${hero?'style="border:2px solid var(--coral)"':''}><div class="row" style="justify-content:space-between"><div><span class="tag">Resumen semanal</span><h3 style="margin:8px 0 0">Semana del ${esc(parseKey(S.ks[0]).toLocaleDateString('es-ES',{day:'numeric',month:'short'}))}</h3></div><div class="num" style="font-size:40px">${score}<small style="font-size:14px">/100</small></div></div>
-  <div class="grid2" style="margin-top:10px">${tile(S.gym+'/3','sesiones de fuerza')}${tile(S.runs+' · '+S.km.toFixed(1)+' km','carreras')}${tile(S.F.n?Math.round(S.F.k):'—','kcal de media')}${tile(S.F.n?Math.round(S.F.p)+' g':'—','proteína de media')}${tile(hfmt(S.SW.avg),'sueño de media')}${tile(Math.round(S.hab/S.habMax*100)+'%','hábitos cumplidos')}${tile(S.dw==null?'—':(S.dw>0?'+':'')+S.dw.toFixed(1)+' kg','peso')}${tile('+'+S.xp,'XP ganados')}</div>
+  <div class="grid2" style="margin-top:10px">${tile(S.gym+'/3','sesiones de fuerza')}${tile(S.runs+' · '+S.km.toFixed(1)+' km','carreras')}${tile(S.F.n?Math.round(S.F.k):'—','kcal de media')}${tile(S.F.n?Math.round(S.F.p)+' g':'—','proteína de media')}${tile(S.mob+'/7','días de movilidad')}${tile(Math.round(S.hab/S.habMax*100)+'%','hábitos cumplidos')}${tile(S.dw==null?'—':(S.dw>0?'+':'')+S.dw.toFixed(1)+' kg','peso')}${tile('+'+S.xp,'XP ganados')}</div>
   ${S.tips.length?`<h3 style="margin-top:12px">Para la semana que viene</h3><ul>${S.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'<p><b>Semana redonda.</b> Repite y sube un poco los pesos.</p>'}</section>`}
 
 /* ===== Lista de la compra ===== */
