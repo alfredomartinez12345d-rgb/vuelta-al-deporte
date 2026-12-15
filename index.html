@@ -307,10 +307,21 @@ details summary b{font-weight:600}
 .card .card{background:var(--soft);padding:12px;border-radius:10px}
 .card .card .num{font-size:22px}
 .card .grid2{gap:8px}
+#fx{display:none;width:100vw;height:100vh}#fx.on{display:block}
+header{padding-top:calc(env(safe-area-inset-top) + 6px)}
+.streaks{flex-wrap:wrap;overflow:visible;gap:6px}
+.pill{padding:5px 10px;font-size:13px}
+.hero h2{font-size:24px}
+.hero p{font-size:15px;line-height:1.35;color:var(--mute)}
+.hero .row{flex-wrap:wrap}
+nav{background:light-dark(rgba(249,249,249,.97),rgba(22,22,24,.97))}
+nav button{-webkit-tap-highlight-color:transparent}
+nav button:focus{outline:none}
+#toast{transform:translate(-50%,calc(-100% - 120px));opacity:0;visibility:hidden;transition:transform .35s cubic-bezier(.2,1.2,.4,1),opacity .2s,visibility 0s .35s}#toast.show{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .35s cubic-bezier(.2,1.2,.4,1),opacity .2s}
 </style>
 </head>
 <body>
-<header><div class="in"><div class="tt"><small id="pageD"></small><h1 id="pageT">Hoy</h1></div>
+<header><div class="in"><div class="tt"><h1 id="pageT">Hoy</h1></div>
 <button class="lvlchip" data-tab="logros" aria-label="Tu nivel"><span class="lvl"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" stroke="var(--soft)" stroke-width="9" fill="none"/><circle id="lvlArc" cx="40" cy="40" r="34" stroke="var(--blue)" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6"/></svg><b id="lvlN">1</b><small>NIVEL</small></span><span>Nivel</span></button></div>
 <div class="who"><h1 id="lvlName">Novato</h1><div class="xpbar"><i id="xpI" style="width:0"></i></div><p id="xpT">0 XP</p></div>
 <div class="streaks" id="streaks"></div></header>
@@ -569,9 +580,9 @@ function checkBadges(){const on=badges().filter(b=>b[4]).map(b=>b[0]);
   const nw=on.filter(id=>!seen.includes(id));if(!nw.length)return;seen=[...seen,...nw];try{localStorage.setItem(LSB,JSON.stringify(seen))}catch(e){}
   const b=badges().find(x=>x[0]===nw[0]);setTimeout(()=>{toast('Logro desbloqueado: '+b[2],b[3]);confetti()},1200)}
 let tt;function toast(t,s){const el=$('#toast');el.innerHTML=esc(t)+(s?`<small>${esc(s)}</small>`:'');el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),2600)}
-function confetti(){if(RM)return;const c=$('#fx'),x=c.getContext('2d');if(!x)return;c.width=innerWidth;c.height=innerHeight;const cols=['#ff5a36','#ffc23d','#2438d6','#18a864','#ffffff'];
+function confetti(){if(RM)return;const c=$('#fx'),x=c.getContext('2d');if(!x)return;c.classList.add('on');c.width=innerWidth;c.height=innerHeight;const cols=['#ff5a36','#ffc23d','#2438d6','#18a864','#ffffff'];
   const P=[...Array(140)].map(()=>({x:c.width/2,y:c.height*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*6+3,c:cols[Math.floor(Math.random()*5)],a:Math.random()*6}));let f=0;
-  const step=()=>{x.clearRect(0,0,c.width,c.height);for(const p of P){p.vy+=.4;p.x+=p.vx;p.y+=p.vy;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()}if(++f<90)requestAnimationFrame(step);else x.clearRect(0,0,c.width,c.height)};step()}
+  const step=()=>{x.clearRect(0,0,c.width,c.height);for(const p of P){p.vy+=.4;p.x+=p.vx;p.y+=p.vy;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()}if(++f<90)requestAnimationFrame(step);else{x.clearRect(0,0,c.width,c.height);c.classList.remove('on');c.width=1;c.height=1}};step()}
 let actx=null;function unlockAudio(){try{actx=actx||new AudioContext();actx.resume()}catch(e){}}
 function beep(n=2,f=880){try{unlockAudio();for(let i=0;i<n;i++){const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;g.gain.value=.18;o.connect(g).connect(actx.destination);const st=actx.currentTime+i*.28;o.start(st);o.stop(st+.18)}}catch(e){}try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
 let voiceOn=true;function say(t){if(!voiceOn)return;try{const u=new SpeechSynthesisUtterance(t);u.lang='es-ES';u.rate=1.05;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
@@ -582,7 +593,7 @@ function gain(xp,msg){toast('+'+xp+' XP',msg);if(xp>=60)confetti()}
 function renderHead(){const xp=xpTotal(),n=levelOf(xp),a=need(n),b=need(n+1),pct=Math.min(1,(xp-a)/(b-a));
   $('#lvlN').textContent=n;$('#lvlName').textContent=LEVELS[Math.min(n-1,LEVELS.length-1)];$('#lvlArc').style.strokeDashoffset=213.6*(1-pct);$('#xpI').style.width=pct*100+'%';
   $('#xpT').textContent=xp+' XP · '+(b-xp)+' para nivel '+(n+1);
-  $('#streaks').innerHTML=`<span class="pill">${svgI('flame')} ${weekStreak()} semanas de racha</span><span class="pill">${svgI('dumb')} ${weekKeys(TODAY()).filter(didTrain).length}/3 esta semana</span><span class="pill">${svgI('plate')} ${foodStreak()} días comida</span>`}
+  $('#streaks').innerHTML=`<span class="pill">${svgI('flame')} ${weekStreak()} semanas de racha</span><span class="pill">${svgI('dumb')} ${weekKeys(TODAY()).filter(didTrain).length}/3 entrenos</span><span class="pill">${svgI('plate')} ${foodStreak()} días comida</span>`}
 const NAVI={hoy:'<path d="M4 10l8-6 8 6v10h-5v-6H9v6H4z"/>',fuerza:ICON.dumb,progreso:ICON.trophy,correr:'<circle cx="14" cy="4.5" r="2"/><path d="M8 21l3-6 3 2v5M6 12l3-4 5 1 3 3M11 15l1-5"/>',comida:'<path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M17 3c-2 1-3 4-3 7h3v11"/>',libro:ICON.book,logros:ICON.trophy,vida:'<path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/>'};
 const TABS=[['hoy','Hoy'],['fuerza','Entreno'],['comida','Comida'],['logros','Progreso']],TGRP={fuerza:['fuerza','correr','libro']};let lastTr='fuerza';
 function renderNav(){if(TGRP.fuerza.includes(view))lastTr=view;$('#nav').innerHTML=TABS.map(([id,l])=>`<button data-tab="${id==='fuerza'?lastTr:id}" aria-current="${view===id||(id==='fuerza'&&TGRP.fuerza.includes(view))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${NAVI[id]}</svg>${l}</button>`).join('')}
@@ -747,7 +758,7 @@ function drawChart(){const svg=$('#wChart');if(!svg)return;const ws=Object.keys(
   const X=k=>pd+(parseKey(k).getTime()-ta)/Math.max(1,tb-ta)*(W-pd-12),Y=y=>12+(hi-y)/(hi-lo)*(H-40);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
   svg.innerHTML=`<text x="0" y="${Y(hi-0.5)+4}" font-size="12" fill="currentColor" opacity=".6">${(hi-0.5).toFixed(1)}</text><text x="0" y="${Y(lo+0.5)+4}" font-size="12" fill="currentColor" opacity=".6">${(lo+0.5).toFixed(1)}</text><polyline points="${ws.map(([k,y])=>X(k).toFixed(1)+','+Y(y).toFixed(1)).join(' ')}" fill="none" stroke="#2438d6" stroke-width="3" stroke-linejoin="round"/>${ws.map(([k,y])=>`<circle cx="${X(k)}" cy="${Y(y)}" r="4" fill="#ff5a36"/>`).join('')}`}
 
-function render(){renderNav();renderHead();{const T={hoy:'Hoy',fuerza:'Entreno',correr:'Entreno',libro:'Entreno',comida:'Comida',logros:'Progreso'};$('#pageT').textContent=T[view]||'';$('#pageD').textContent=new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})}
+function render(){renderNav();renderHead();{const T={hoy:'Hoy',fuerza:'Entreno',correr:'Entreno',libro:'Entreno',comida:'Comida',logros:'Progreso'};$('#pageT').textContent=T[view]||''}
   $('#app').innerHTML=({hoy:vHoy,fuerza:vFuerza,correr:vCorrer,comida:vComida,libro:vLibro,logros:vLogros}[view])()+(view==='logros'?syncCard():'')+`<p class="status" id="dbnote">${esc(dbNote)}</p>`;
   drawChart();watchFigs();checkBadges()}
 
