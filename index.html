@@ -46,8 +46,6 @@
 </script>
 <title>Vuelta al deporte</title>
 <meta name="claude:search" content="Una app personal de entrenamiento y nutrición para el móvil, con entrenos guiados paso a paso, un libro de ejercicios con un muñeco animado que enseña cada movimiento, niveles, rachas y logros. Incluye fuerza en casa o con el propio cuerpo, un bloque de carrera de 8 semanas que se sincroniza con Strava, comidas con calorías y macros (también desde una foto del plato) y un resumen semanal de nutrientes. Parecida a una app de entrenador personal gamificada, en azul intenso con acentos coral.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#eef0fa,#070a1c);--card:light-dark(#fff,#121735);--ink:light-dark(#0b1030,#f0f2ff);--mute:light-dark(#5a6080,#9aa1c8);
@@ -207,14 +205,115 @@ ul,ol{padding-left:20px;margin:6px 0}
 .preview{max-width:100%;max-height:220px;border-radius:12px;display:block;margin-top:10px}
 @media(max-width:420px){.ex{grid-template-columns:72px minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ===== Estilo iOS ===== */
+:root{--bg:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#000,#fff);--mute:light-dark(#6e6e73,#98989f);
+--blue:light-dark(#007aff,#0a84ff);--deep:light-dark(#1c1c1e,#2c2c2e);--soft:light-dark(#ededf2,#2c2c2e);--coral:light-dark(#ff9500,#ff9f0a);--sun:light-dark(#ffcc00,#ffd60a);--ok:light-dark(#34c759,#30d158);--line:light-dark(#e5e5ea,#38383a);
+--sys:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",system-ui,sans-serif}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{font:17px/1.4 var(--sys);letter-spacing:-.2px;padding-bottom:calc(76px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--sys);letter-spacing:-.4px}
+h2{font-size:22px;font-weight:700;margin:24px 0 8px}
+h3{font-size:17px;font-weight:600;letter-spacing:-.3px}
+.num{font:700 28px/1.1 var(--sys);font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+header{background:var(--bg);color:var(--ink);padding:calc(env(safe-area-inset-top) + 10px) 16px 4px}
+header .in{max-width:860px;margin:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+header .tt small{display:block;font-size:13px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.2px}
+header .tt h1{font-size:34px;font-weight:700;letter-spacing:.3px;line-height:1.15}
+.lvlchip{display:flex;align-items:center;gap:8px;background:var(--card);color:var(--ink);border-radius:99px;padding:4px 12px 4px 4px;min-height:44px;font-weight:600;font-size:14px}
+.lvl{width:36px;height:36px;position:relative;flex:none}
+.lvl b{font:700 15px/1 var(--sys)}
+.lvl small{display:none}
+.who{max-width:860px;margin:2px auto 0;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
+.who h1{font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap}
+.who p{margin:0;opacity:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xpbar{flex:1;height:4px;background:var(--soft);margin:0}
+.xpbar i{background:var(--blue)}
+.streaks{max-width:860px;margin:10px auto 0;display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.streaks::-webkit-scrollbar{display:none}
+.pill{background:var(--card);border:0;color:var(--ink);font-size:13px;font-weight:500;padding:6px 10px;white-space:nowrap;flex:none}
+.pill svg{width:16px;height:16px;color:var(--coral)}
+main{padding:0 16px}
+.card{border:0;border-radius:12px;padding:16px;margin:12px 0;box-shadow:none}
+.hero{margin-top:12px;box-shadow:none}
+.tag{background:none;color:var(--coral);padding:0;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.2px;border-radius:0}
+.mute{font-size:15px}
+button{font:600 17px var(--sys);letter-spacing:-.3px;min-height:44px;padding:0 16px;border-radius:12px;background:var(--blue);transition:opacity .15s,transform .12s}
+button:active{transform:none;opacity:.6}
+button.hot{background:var(--blue);box-shadow:none;color:#fff}
+button.ghost{background:var(--soft);color:var(--blue)}
+button.sm{min-height:34px;padding:0 12px;font-size:15px;border-radius:99px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,label.btn:focus-within{outline:2px solid var(--blue)}
+input,select,textarea{font:17px var(--sys);background:var(--soft);border:0;border-radius:10px;min-height:44px}
+label.btn{font:600 17px var(--sys);border-radius:12px;background:var(--blue)}
+a.btn{display:inline-flex;align-items:center;justify-content:center;font:600 17px var(--sys);min-height:44px;padding:0 16px;border-radius:12px;background:var(--blue);color:#fff}
+nav{background:light-dark(rgba(249,249,249,.88),rgba(22,22,24,.88));-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid light-dark(rgba(0,0,0,.18),rgba(255,255,255,.15))}
+nav button{min-height:50px;padding-top:4px;font-size:10px;font-weight:500;letter-spacing:.1px;gap:2px;border-radius:0}
+nav button:active{opacity:1}
+nav button svg{width:26px;height:26px}
+nav button[aria-current=true]{color:var(--blue)}
+.week{gap:4px}
+.day{border-radius:10px;padding:7px 0;font-size:10px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.day b{font-size:13px;font-weight:600;color:var(--ink)}
+.day.today{outline:2px solid var(--blue);outline-offset:-2px}
+.day.done{background:var(--blue);color:rgba(255,255,255,.85)}.day.done b{color:#fff}
+.bar{height:6px;margin:4px 0 10px}
+.bar.p i{background:var(--coral)}
+.ring b{font:700 28px/1 var(--sys);font-variant-numeric:tabular-nums}
+.ring span{font-size:12px}
+.rings{grid-template-columns:110px minmax(0,1fr)}.ring{width:110px;height:110px}
+.item{border-bottom:.5px solid var(--line);padding:10px 0}
+.item:last-child{border-bottom:0}
+.chips button{background:var(--soft);color:var(--ink);min-height:34px;font-size:15px;font-weight:400;border-radius:99px}
+.seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:none;white-space:nowrap;background:var(--card);color:var(--ink);border-radius:99px;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.mode{background:light-dark(#e3e3e8,#1c1c1e);border-radius:9px;padding:2px;gap:0}
+.mode button{min-height:32px;font-size:13px;font-weight:600;border-radius:7px;color:var(--ink)}
+.mode button[aria-pressed=true]{background:light-dark(#fff,#636366);box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04)}
+.badge{border-radius:12px;background:var(--card);opacity:.45}
+.badge.on{opacity:1;background:var(--card);color:var(--ink)}
+.badge.on svg{color:var(--coral)}
+.fig{border-radius:10px}
+.hint{border-radius:8px}
+.hint.up{background:light-dark(#e8f8ec,#123a1e)}
+.pr{background:var(--coral);color:#fff}
+details summary{font-weight:600;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"›";margin-left:auto;color:var(--mute);font-size:22px;transition:transform .2s}
+details[open] summary::after{transform:rotate(90deg)}
+#play{padding-top:0}
+#play .top{background:var(--bg);color:var(--ink);padding:calc(env(safe-area-inset-top) + 8px) 16px 10px;border-bottom:.5px solid var(--line)}
+#play .top .bar{background:var(--soft)}#play .top .bar i{background:var(--blue)}
+#play .top button{background:var(--soft);color:var(--blue);min-height:34px;border-radius:99px}
+.big{font:700 clamp(64px,22vw,110px)/1 var(--sys);font-variant-numeric:tabular-nums;letter-spacing:-2px}
+.phase{font:800 clamp(36px,11vw,56px)/1 var(--sys);letter-spacing:-.5px}
+.target div{border:0;border-radius:12px}
+.target b{font:700 28px/1.1 var(--sys);font-variant-numeric:tabular-nums}
+.cues{border:0;border-radius:12px}
+#timer{bottom:calc(62px + env(safe-area-inset-bottom));background:light-dark(rgba(28,28,30,.92),rgba(58,58,60,.92));-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#timer b{font:700 24px/1 var(--sys);font-variant-numeric:tabular-nums}
+#timer button{background:rgba(255,255,255,.18);color:#fff;border-radius:99px}
+#toast{top:calc(env(safe-area-inset-top) + 8px);border:0;border-radius:14px;background:light-dark(rgba(255,255,255,.96),rgba(44,44,46,.96));-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 8px 30px rgba(0,0,0,.18);font-weight:600;width:max-content;max-width:calc(100vw - 32px)}
+.row>div{flex:1 1 auto}
+.row>button,.row>a.btn,.row>label.btn{flex:none}
+.status{text-align:center}
+.hero .grid2{grid-template-columns:minmax(0,1fr) 104px;gap:12px}
+.hero .fig{max-width:104px}
+.sets{gap:6px 10px}.sets input{min-height:38px;padding:6px 10px}
+.ex{grid-template-columns:72px minmax(0,1fr)}
+.card h2{font-size:20px;margin:0 0 6px}
+details summary b{font-weight:600}
+.card .card{background:var(--soft);padding:12px;border-radius:10px}
+.card .card .num{font-size:22px}
+.card .grid2{gap:8px}
 </style>
 </head>
 <body>
-<header><div class="in">
-<div class="lvl"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" stroke="rgba(255,255,255,.18)" stroke-width="7" fill="none"/><circle id="lvlArc" cx="40" cy="40" r="34" stroke="#ffc23d" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6"/></svg><b id="lvlN">1</b><small>NIVEL</small></div>
+<header><div class="in"><div class="tt"><small id="pageD"></small><h1 id="pageT">Hoy</h1></div>
+<button class="lvlchip" data-tab="logros" aria-label="Tu nivel"><span class="lvl"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" stroke="var(--soft)" stroke-width="9" fill="none"/><circle id="lvlArc" cx="40" cy="40" r="34" stroke="var(--blue)" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6"/></svg><b id="lvlN">1</b><small>NIVEL</small></span><span>Nivel</span></button></div>
 <div class="who"><h1 id="lvlName">Novato</h1><div class="xpbar"><i id="xpI" style="width:0"></i></div><p id="xpT">0 XP</p></div>
-<div class="streaks" id="streaks"></div>
-</div></header>
+<div class="streaks" id="streaks"></div></header>
 <main id="app"><p class="status">Cargando…</p></main>
 <div id="play" class="hidden" role="dialog" aria-modal="true" aria-label="Entreno guiado"></div>
 <div id="timer" class="hidden" role="timer" aria-live="polite"><span>Descanso</span><b id="tLeft">1:30</b><button data-act="t30">+30 s</button><button data-act="tStop">Saltar</button></div>
@@ -482,15 +581,15 @@ function gain(xp,msg){toast('+'+xp+' XP',msg);if(xp>=60)confetti()}
 /* ===== Cabecera y navegación ===== */
 function renderHead(){const xp=xpTotal(),n=levelOf(xp),a=need(n),b=need(n+1),pct=Math.min(1,(xp-a)/(b-a));
   $('#lvlN').textContent=n;$('#lvlName').textContent=LEVELS[Math.min(n-1,LEVELS.length-1)];$('#lvlArc').style.strokeDashoffset=213.6*(1-pct);$('#xpI').style.width=pct*100+'%';
-  $('#xpT').textContent=xp+' XP · faltan '+(b-xp)+' para nivel '+(n+1);
-  $('#streaks').innerHTML=`<span class="pill">${svgI('flame')} ${weekStreak()} sem. seguidas</span><span class="pill">${svgI('dumb')} ${weekKeys(TODAY()).filter(didTrain).length}/3 entrenos esta semana</span><span class="pill">${svgI('plate')} ${foodStreak()} días apuntando</span>`}
+  $('#xpT').textContent=xp+' XP · '+(b-xp)+' para nivel '+(n+1);
+  $('#streaks').innerHTML=`<span class="pill">${svgI('flame')} ${weekStreak()} semanas de racha</span><span class="pill">${svgI('dumb')} ${weekKeys(TODAY()).filter(didTrain).length}/3 esta semana</span><span class="pill">${svgI('plate')} ${foodStreak()} días comida</span>`}
 const NAVI={hoy:'<path d="M4 10l8-6 8 6v10h-5v-6H9v6H4z"/>',fuerza:ICON.dumb,progreso:ICON.trophy,correr:'<circle cx="14" cy="4.5" r="2"/><path d="M8 21l3-6 3 2v5M6 12l3-4 5 1 3 3M11 15l1-5"/>',comida:'<path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M17 3c-2 1-3 4-3 7h3v11"/>',libro:ICON.book,logros:ICON.trophy,vida:'<path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/>'};
 const TABS=[['hoy','Hoy'],['fuerza','Entreno'],['comida','Comida'],['logros','Progreso']],TGRP={fuerza:['fuerza','correr','libro']};let lastTr='fuerza';
 function renderNav(){if(TGRP.fuerza.includes(view))lastTr=view;$('#nav').innerHTML=TABS.map(([id,l])=>`<button data-tab="${id==='fuerza'?lastTr:id}" aria-current="${view===id||(id==='fuerza'&&TGRP.fuerza.includes(view))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${NAVI[id]}</svg>${l}</button>`).join('')}
 function dayPicker(){return `<div class="row" style="margin-top:14px"><button class="ghost sm" data-act="prev" aria-label="Día anterior">‹</button><strong style="flex:1;text-align:center">${sel===TODAY()?'Hoy, ':''}${esc(fmtDate(sel))}</strong><button class="ghost sm" data-act="next" aria-label="Día siguiente">›</button></div>`}
 function ring(v,max,col,unit){const c=2*Math.PI*50,p=Math.min(1,v/max);return `<div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" stroke="var(--soft)" stroke-width="12" fill="none"/><circle cx="60" cy="60" r="50" stroke="${col}" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p)}"/></svg><div><b>${Math.round(v)}</b><span>de ${max} ${unit}</span></div></div>`}
 function trSeg(){return `<div class="mode" role="group" aria-label="Entreno" style="margin-top:14px">${[['fuerza','Fuerza'],['correr','Carrera'],['libro','Ejercicios']].map(([v,l])=>`<button data-tab="${v}" aria-pressed="${view===v}">${l}</button>`).join('')}</div>`}
-function modeSwitch(){const a=isAway(sel);return `<div class="mode" role="group" aria-label="Dónde entrenas esta semana"><button data-away="0" aria-pressed="${!a}">En casa (con material)</button><button data-away="1" aria-pressed="${a}">Fuera (sin material)</button></div>`}
+function modeSwitch(){const a=isAway(sel);return `<div class="mode" role="group" aria-label="Dónde entrenas esta semana"><button data-away="0" aria-pressed="${!a}">En casa</button><button data-away="1" aria-pressed="${a}">Fuera de casa</button></div>`}
 const mbar=(lab,v,max,cls,u)=>`<div class="mrow"><span>${lab}</span><span><b>${Math.round(v)}</b> / ${max} ${u}</span></div><div class="bar ${cls}"><i style="width:${Math.min(100,v/max*100)}%"></i></div>`;
 
 /* ===== Vistas ===== */
@@ -515,8 +614,8 @@ function vHoy(){const p=plan(sel),t=totals(sel),d=day(sel);
 function vFuerza(){const d=day(sel),s=curSess(),G=GYM[s],g=d.gym&&d.gym.s===s?d.gym:null;
   const done=g?setsLogged(d):0,tot=G.list.reduce((a,e)=>a+e.sets,0);
   return `${trSeg()}<div class="card" style="margin-top:12px"><h3>¿Dónde entrenas esta semana?</h3><p class="mute" style="margin:4px 0 10px">Fuera de casa, cada día de fuerza tiene su versión sin material.</p>${modeSwitch()}</div>${dayPicker()}<div class="seg" role="group" aria-label="Sesión" style="margin-top:12px">${Object.keys(GYM).map(x=>`<button class="sm" data-sess="${x}" aria-pressed="${x===s}">${esc(GYM[x].n)}</button>`).join('')}</div>
-  <section class="card" style="background:linear-gradient(150deg,var(--blue),var(--deep));color:#fff;border:0"><h2 style="margin:0 0 4px">${esc(G.n)}</h2><p style="margin:0 0 10px;opacity:.85">${esc(G.sub)} · ${G.list.length} ejercicios · ${done} de ${tot} series</p>
-  <div class="bar" style="background:rgba(255,255,255,.2)"><i style="width:${done/tot*100}%;background:var(--sun)"></i></div><button class="hot wide" data-act="goGym" data-s="${s}">${done?'Seguir entreno guiado':'Empezar entreno guiado'}</button></section>
+  <section class="card"><h2 style="margin:0 0 4px">${esc(G.n)}</h2><p class="mute" style="margin:0 0 10px">${esc(G.sub)} · ${G.list.length} ejercicios · ${done} de ${tot} series</p>
+  <div class="bar"><i style="width:${done/tot*100}%"></i></div><button class="hot wide" data-act="goGym" data-s="${s}">${done?'Seguir entreno guiado':'Empezar entreno guiado'}</button></section>
   <p class="mute">O apúntalo aquí directamente:</p>
   <div class="card">${G.list.map(x=>{const e=EX[x.id],last=lastFor(x.id,sel),sg=suggest(x,last,G.bw),cur=(g&&g.ex&&g.ex[x.id])||[],best=bestBefore(x.id,sel);
    const pr=!G.bw&&best>0&&cur.some(c=>c&&num(c.r)&&(num(c.w)||0)>best),exDone=cur.filter(c=>c&&num(c.r)).length>=x.sets;
@@ -543,8 +642,8 @@ function vCorrer(){const w=runWeekAt(sel),R0=RUN[w-1],wk=weekKeys(sel),tue=wk[1]
   const hist=runsDone().slice(-10).reverse(),tot=runsDone().reduce((a,k)=>a+(num(days[k].run.km)||0),0),wkm=wk.reduce((a,k)=>a+(days[k]&&days[k].run&&num(days[k].run.km)||0),0);
   const last4=runsDone().slice(-4).map(k=>days[k].run).filter(r=>r.km&&r.min),avgP=last4.length?mmss(last4.reduce((a,r)=>a+r.min*60,0)/last4.reduce((a,r)=>a+r.km,0)):'—';
   const sess=(k,x,lab)=>{const r=days[k]&&days[k].run;return `<div class="card" style="margin:0;${r&&r.min?'border-color:var(--ok)':''}"><span class="mute">${lab}</span><h3 style="margin:4px 0">${esc(x[0])}${r&&r.min?' ✓':''}</h3><p style="margin:0;font-size:15px">${esc(runTxt(x[1]))}</p>${r&&r.min?`<p class="mute" style="margin:6px 0 0">Hecho: ${r.km?esc(r.km)+' km · ':''}${esc(Math.round(r.min))} min${pace(r)?' · '+pace(r)+' /km':''}${r.hr?' · '+esc(Math.round(r.hr))+' ppm':''}</p>`:''}</div>`};
-  return `${trSeg()}${dayPicker()}<section class="card" style="margin-top:14px;background:linear-gradient(150deg,var(--blue),var(--deep));color:#fff;border:0"><div class="grid2" style="align-items:center"><div><span class="tag">Semana ${w} de 8</span><h2 style="margin:10px 0 6px">Bloque de carrera</h2>
-  <p style="margin:0;opacity:.9">Martes, sesión de calidad. Domingo, rodaje o tirada suave. Lo que grabes en Strava se apunta solo.</p></div>${figSVG('run')}</div></section>
+  return `${trSeg()}${dayPicker()}<section class="card" style="margin-top:14px"><div><div><span class="tag">Semana ${w} de 8</span><h2 style="margin:10px 0 6px">Bloque de carrera</h2>
+  <p class="mute" style="margin:0">Martes, sesión de calidad. Domingo, rodaje o tirada suave. Lo que grabes en Strava se apunta solo.</p></div></div></section>
   <div class="grid2">${sess(tue,R0.q,'Martes · calidad')}${sess(sun,R0.l,'Domingo · suave')}</div>
   <div class="card"><div class="row" style="justify-content:space-between"><h3>Strava</h3><button class="sm" data-act="strava" ${mcp?'':'disabled'}>Sincronizar ahora</button></div><p class="mute" id="stSt" style="margin:6px 0 0">${esc(stravaMsg())}</p>${window.VAD_WEB?VAD_WEB.stravaBtn():''}</div>
   <div class="grid2"><div class="card" style="margin:0"><div class="num">${wkm.toFixed(1)}</div><span class="mute">km esta semana</span></div><div class="card" style="margin:0"><div class="num">${avgP}</div><span class="mute">ritmo medio /km (últimas 4)</span></div><div class="card" style="margin:0"><div class="num">${runsDone().length}</div><span class="mute">carreras</span></div><div class="card" style="margin:0"><div class="num">${tot.toFixed(0)}</div><span class="mute">km en total</span></div></div>
@@ -563,7 +662,7 @@ function vComida(){const t=totals(sel),d=day(sel),W=weekFood(sel),ws=weekStart(s
   <div class="card"><label>¿Qué comida es?<select id="meal">${MEALS.map(m=>`<option ${m===defM?'selected':''}>${m}</option>`).join('')}</select></label>
   <div id="aiBox" style="margin-top:14px">${canPhoto?`<div class="row"><label class="btn">${svgI('camera')} Foto del plato<input type="file" accept="image/*" id="photo"></label></div>`:''}<img id="prev" class="preview hidden" alt="Foto de tu comida">
   <label style="display:block;margin-top:12px">${canPhoto?'O escríbelo y lo calculo':'Dime qué has comido y lo calculo'}<textarea id="aiTxt" placeholder="Ej: estofado de patatas con un trozo de pan y un yogur"></textarea></label>${sample?'':'<p class="mute" style="margin:6px 0 0">Escribe el plato como lo dirías: «plato grande de lentejas, 2 trozos de pan y una manzana».</p>'}<div class="row" style="margin-top:8px"><button data-act="ai">Calcular</button><span id="aiSt" class="mute" aria-live="polite"></span></div></div>
-  <p class="mute" style="margin:14px 0 6px">Añadir rápido (aprox.):</p><div class="chips">${FOODS.map((f,i)=>`<button data-food="${i}">${esc(f[0])}</button>`).join('')}</div>
+  <details style="margin-top:10px"><summary>Añadir rápido</summary><div class="chips">${FOODS.map((f,i)=>`<button data-food="${i}">${esc(f[0])}</button>`).join('')}</div></details>
   <details style="margin-top:8px"><summary>Añadir a mano</summary><div class="grid2"><input id="mN" placeholder="Nombre" style="grid-column:1/-1"><input id="mK" inputmode="decimal" placeholder="kcal"><input id="mP" inputmode="decimal" placeholder="proteína g (opcional)"></div><button data-act="manual" style="margin-top:8px">Añadir</button></details></div>
   <div class="card"><h3>Lo que llevas</h3>${byMeal||'<p class="mute">Aún no has apuntado nada.</p>'}</div>
   <section class="card"><h2 style="margin:0 0 4px">Resumen de la semana</h2><p class="mute" style="margin:0 0 8px">Media de ${W.n} ${W.n===1?'día apuntado':'días apuntados'} (lunes a domingo).</p>
@@ -598,7 +697,7 @@ function weekSum(k){const ks=weekKeys(k),D=ks.map(x=>days[x]||{}),gym=D.filter(d
   return{ks,mob:D.filter(d=>d.mob).length,gym:gym.length,runs:runs.length,km,sport,F,SW,hab,habMax:HABITS.length*7,sets,dw,xp,tips:tips.slice(0,4)}}
 function sumCard(k,hero){const S=weekSum(k),score=Math.round(Math.min(1,S.gym/3)*30+Math.min(1,S.runs/2)*20+(S.F.n?Math.min(1,S.F.k/TARGET.kcal)*20:0)+S.F.n/7*30);
   const tile=(v,l)=>`<div class="card" style="margin:0"><div class="num">${v}</div><span class="mute">${l}</span></div>`;
-  return `<section class="card" ${hero?'style="border:2px solid var(--coral)"':''}><div class="row" style="justify-content:space-between"><div><span class="tag">Resumen semanal</span><h3 style="margin:8px 0 0">Semana del ${esc(parseKey(S.ks[0]).toLocaleDateString('es-ES',{day:'numeric',month:'short'}))}</h3></div><div class="num" style="font-size:40px">${score}<small style="font-size:14px">/100</small></div></div>
+  return `<section class="card" ><div class="row" style="justify-content:space-between"><div><span class="tag">Resumen semanal</span><h3 style="margin:8px 0 0">Semana del ${esc(parseKey(S.ks[0]).toLocaleDateString('es-ES',{day:'numeric',month:'short'}))}</h3></div><div class="num" style="font-size:40px">${score}<small style="font-size:14px">/100</small></div></div>
   <div class="grid2" style="margin-top:10px">${tile(S.gym+'/3','sesiones de fuerza')}${tile(S.runs+' · '+S.km.toFixed(1)+' km','carreras')}${tile(S.F.n?Math.round(S.F.k):'—','kcal de media')}${tile(S.F.n?Math.round(S.F.p)+' g':'—','proteína de media')}${tile(S.mob+'/7','días de movilidad')}${tile(S.F.n+'/7','días apuntando comida')}${tile(S.dw==null?'—':(S.dw>0?'+':'')+S.dw.toFixed(1)+' kg','peso')}${tile('+'+S.xp,'XP ganados')}</div>
   ${S.tips.length?`<h3 style="margin-top:12px">Para la semana que viene</h3><ul>${S.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'<p><b>Semana redonda.</b> Repite y sube un poco los pesos.</p>'}</section>`}
 
@@ -648,7 +747,7 @@ function drawChart(){const svg=$('#wChart');if(!svg)return;const ws=Object.keys(
   const X=k=>pd+(parseKey(k).getTime()-ta)/Math.max(1,tb-ta)*(W-pd-12),Y=y=>12+(hi-y)/(hi-lo)*(H-40);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
   svg.innerHTML=`<text x="0" y="${Y(hi-0.5)+4}" font-size="12" fill="currentColor" opacity=".6">${(hi-0.5).toFixed(1)}</text><text x="0" y="${Y(lo+0.5)+4}" font-size="12" fill="currentColor" opacity=".6">${(lo+0.5).toFixed(1)}</text><polyline points="${ws.map(([k,y])=>X(k).toFixed(1)+','+Y(y).toFixed(1)).join(' ')}" fill="none" stroke="#2438d6" stroke-width="3" stroke-linejoin="round"/>${ws.map(([k,y])=>`<circle cx="${X(k)}" cy="${Y(y)}" r="4" fill="#ff5a36"/>`).join('')}`}
 
-function render(){renderNav();renderHead();
+function render(){renderNav();renderHead();{const T={hoy:'Hoy',fuerza:'Entreno',correr:'Entreno',libro:'Entreno',comida:'Comida',logros:'Progreso'};$('#pageT').textContent=T[view]||'';$('#pageD').textContent=new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})}
   $('#app').innerHTML=({hoy:vHoy,fuerza:vFuerza,correr:vCorrer,comida:vComida,libro:vLibro,logros:vLogros}[view])()+(view==='logros'?syncCard():'')+`<p class="status" id="dbnote">${esc(dbNote)}</p>`;
   drawChart();watchFigs();checkBadges()}
 
@@ -1055,8 +1154,8 @@ render();requestAnimationFrame(anim);
   function stravaUrl(){return 'https://www.strava.com/oauth/mobile/authorize?client_id='+SID+'&redirect_uri='+encodeURIComponent(base)+'&response_type=code&approval_prompt=auto&scope=activity:read_all&state='+VAD_KEY}
   window.VAD_WEB={
     pushOn:function(){return st.push!==false},
-    remindCard:function(){return st.push?`<div class="card"><div class="row" style="justify-content:space-between"><h3>🔔 Recordatorios activados</h3><button class="ghost sm" data-act="wTest">Probar</button></div><p class="mute" style="margin:4px 0 0">9:00 lo que toca hoy · 20:30 si no has apuntado comida o te falta el entreno · 23:00 hora de apagar pantallas · domingo, tu resumen.</p></div>`:
-      `<div class="card" style="border:2px solid var(--coral)"><h3>🔔 Activa los recordatorios</h3><p class="mute" style="margin:4px 0 10px">Te aviso de lo que toca cada día, de si te falta apuntar comida y del resumen del domingo.${standalone()?'':' <b>Antes, añade la app a tu pantalla de inicio</b> y ábrela desde el icono: el iPhone solo deja notificaciones así.'}</p><button class="hot" data-act="wPush" ${st.busy?'disabled':''}>Activar recordatorios</button>${st.msg?`<p class="mute" style="margin:8px 0 0">${esc(st.msg)}</p>`:''}</div>`},
+    remindCard:function(){return st.push?`<div class="card"><div class="row" style="justify-content:space-between"><h3>Recordatorios activados</h3><button class="ghost sm" data-act="wTest">Probar</button></div><p class="mute" style="margin:4px 0 0">9:00 lo que toca hoy · 20:30 si no has apuntado comida o te falta el entreno · 23:00 hora de apagar pantallas · domingo, tu resumen.</p></div>`:
+      `<div class="card"><h3>Activa los recordatorios</h3><p class="mute" style="margin:4px 0 10px">Te aviso de lo que toca cada día, de si te falta apuntar comida y del resumen del domingo.${standalone()?'':' <b>Antes, añade la app a tu pantalla de inicio</b> y ábrela desde el icono: el iPhone solo deja notificaciones así.'}</p><button class="hot" data-act="wPush" ${st.busy?'disabled':''}>Activar recordatorios</button>${st.msg?`<p class="mute" style="margin:8px 0 0">${esc(st.msg)}</p>`:''}</div>`},
     stravaBtn:function(){return st.strava?'<p class="mute" style="margin:6px 0 0">✓ Strava conectado directamente.</p>':`<a class="btn hot" href="${stravaUrl()}" style="display:inline-flex;margin-top:10px;text-decoration:none">Conectar Strava</a>`}};
   document.addEventListener('click',function(e){const b=e.target.closest('button');if(!b)return;
     if(b.dataset.act==='wPush')enablePush();
