@@ -1233,7 +1233,7 @@ render();requestAnimationFrame(anim);
     catch(e){st.msg='No se han podido activar ('+(e&&e.message||'error')+'). Prueba otra vez.'}
     st.busy=false;render()}
   function sendPlan(){try{const out={};for(let i=0;i<14;i++){const k=addDays(TODAY(),i),p=plan(k);out[k]={k:p.k,t:p.k==='gym'?GYM[p.s].n:p.t,d:p.k==='run'?String(p.d||'').replace('. Se apunta sola desde Strava.','').slice(0,160):''}}
-    const lm=lastMeas();out._meas=lm?Math.round((parseKey(TODAY())-parseKey(lm))/864e5):99;out._kcal=TARGET.kcal;return VAD_RPC('vad_set_plan',{secret:VAD_KEY,plan:out})}catch(e){return Promise.resolve()}}
+    const lm=lastMeas();out._meas=lm?Math.round((parseKey(TODAY())-parseKey(lm))/864e5):99;out._kcal=TARGET.kcal;const lw=Object.keys(days).filter(x=>num(days[x].weight)).sort().pop();out._w=lw?Math.round((parseKey(TODAY())-parseKey(lw))/864e5):99;return VAD_RPC('vad_set_plan',{secret:VAD_KEY,plan:out})}catch(e){return Promise.resolve()}}
   function stravaUrl(){return 'https://www.strava.com/oauth/mobile/authorize?client_id='+SID+'&redirect_uri='+encodeURIComponent(base)+'&response_type=code&approval_prompt=auto&scope=activity:read_all&state='+VAD_KEY}
   window.VAD_WEB={
     pushOn:function(){return st.push!==false},
